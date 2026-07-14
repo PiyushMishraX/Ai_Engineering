@@ -28,4 +28,10 @@ messages = [message]
 
 response = client.chat.completions.create(model=model, messages=messages)
 
-print(response)
+print(response) # response don't just have noraml chat response but more info 
+
+# We need choices and usage mostly 
+#  answer/answers is in choices 
+
+answer = response.choices[0].message.content 
+print(answer)
