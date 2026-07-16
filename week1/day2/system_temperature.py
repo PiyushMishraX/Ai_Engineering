@@ -45,21 +45,24 @@ model="llama-3.3-70b-versatile"
 
 
 # TEMPERATURE -->
+# Temperature by default is 0 meaning safe. range is [0,2]
 
 role ="user"
-prompt = "Tell me how to make money in one line "
+# prompt = "Give me one movie idea , 2 lines"
+prompt = "Give 5 names for a coffee shop, do not explain"
 
 message_system = {
     "role": "system",
-    "content": "you are a trader"
+    # "content": "you are a movie ideator"
+    "content": "you are business generator"
 }
 message = {
     "role": role,
     "content": prompt
 }
 
-# Without sytem role
-messages = [message]
+# Without sytem role and temperature ( default is 0 too )
+messages = [ message]
 response = client.chat.completions.create(model=model, messages=messages)
 answer = response.choices[0].message.content 
 print(answer,"\n\n")
