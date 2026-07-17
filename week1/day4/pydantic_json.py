@@ -62,3 +62,16 @@ response = client.chat.completions.create(model=model, messages=messages, respon
 
 answer = response.choices[0].message.content 
 print(f"{answer}\n\n\n") 
+
+# reading the json 
+import json
+raw_json = answer
+data_file=json.loads(raw_json) # covert to data file(json) using json library
+# print(data_file)
+ticket=Ticket(**data_file)
+# print(ticket)
+
+# we can give the json to next layer or pass these directly to make things even easier
+print(ticket.name)
+print(ticket.email)
+print(ticket.issue)
