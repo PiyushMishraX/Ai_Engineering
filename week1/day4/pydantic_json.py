@@ -17,7 +17,7 @@ role ="user"
 
 text = "Hello my name is Suraj, I have a bike which has stopped working . My email is abc@cda.com . My contact no is  1020 "
 prompt = f""" 
-This is a custome rticket . Please extract the personal information from this.
+This is a customer ticket . Please extract the personal information from this.
 {text}
 """
 
