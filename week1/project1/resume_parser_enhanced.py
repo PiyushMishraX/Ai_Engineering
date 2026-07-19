@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 from groq import Groq
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import time 
 
 load_dotenv()
@@ -244,7 +244,7 @@ def parse_resume(resume_text):
 
 # FINAL SCORE/ MATCH SCORE : -
 class MatchResult(BaseModel):
-    score: float
+    score: float = Field( ge=0.0, le=100.0)
     details: dict
 
 match_schema = MatchResult.model_json_schema()
