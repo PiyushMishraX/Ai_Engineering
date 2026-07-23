@@ -96,7 +96,7 @@ def run_agent(question):
         }
     ]
 
-    for step in range(5):
+    for step in range(5): # assumtion steps 5 , if more steps needed , then the 5 increased to steps needed to execute the process
 
         print("\n------------------")
         print("STEP", step + 1)
@@ -117,7 +117,7 @@ def run_agent(question):
             break
 
 
-        # Find the Action
+        # Find the Action 
         match = re.search(
             r"Action:\s*(\w+)\((.*?)\)",
             answer
